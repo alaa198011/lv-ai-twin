@@ -1,24 +1,14 @@
 # LV AI Twin: final simulation study
 
-This repository holds the simulation package that produced the final study results of the LV AI Twin work: a
-low-voltage distribution feeder digital twin used to compare phase-switching controllers, from fixed rules to
-AI-assisted control behind a safety verification gate (Part 1 and Part 2, seven controller levels,
-**1,960 paired test runs**). The code and study configuration are exactly as used for the final run. The study
-results themselves are not included; running the package regenerates them under `results/`.
+A digital twin of a low-voltage distribution feeder, used to compare phase-switching controllers: from fixed rules to AI-assisted control behind a safety verification gate. This repository holds the package that produced the final study (Part 1 and Part 2, seven controller levels, **1,960 paired test runs**). The code and settings are exactly as used for the final run. The results are not included; running the package regenerates them under `results/`.
 
-Licence: MIT (see `LICENSE`).
+- **Second-network validation:** https://github.com/alaa198011/lv-ai-twin-eu
+- **Author:** Alaa A. Mashkor
+- **Licence:** MIT (see `LICENSE`)
 
----
+More documents: `CHANGES.md` (what changed), `DECISION_LIMITS.md` (verdict limits fixed before the run), `STUDY_PROTOCOL.md` (design and statistics).
 
-# LV AI Twin: final study package (merged, Debian 13)
-
-This folder runs the complete final simulation study (Part 1 and Part 2, seven controller levels, **1,960 paired
-test runs**) and writes the final report. It is set up for Debian 13 with Python 3.13 (for example an HP ZBook with
-an Intel i7). You do not need to edit any code or run a pilot by hand.
-
-- What this package is and what changed: `CHANGES.md`
-- The verdict limits fixed before the run, and why: `DECISION_LIMITS.md`
-- The study design and statistics: `STUDY_PROTOCOL.md`
+**Requirements:** Debian 13 with Python 3.13, about 3 GB free disk, internet for setup only. No code edits or manual pilot needed.
 
 ---
 
@@ -26,13 +16,13 @@ an Intel i7). You do not need to edit any code or run a pilot by hand.
 
 ```bash
 sudo apt install python3 python3-venv unzip      # once
-unzip lv_ai_twin_final_merged.zip && cd lv_ai_twin_final_merged
+git clone https://github.com/alaa198011/lv-ai-twin.git && cd lv-ai-twin
 ./1_setup.sh                                     # once, about 5–10 min, ends with "passed"
 ./2_quick_check.sh                               # about 15–30 min, ends with "ALL CHECKS PASSED"
 ./3_full_study.sh --background                   # the final study, about 3.5–7 h (see the time table)
 ```
 
-Then send back `results_to_send_full.zip`.
+The reports appear in `results/final_study/`.
 
 ---
 
@@ -75,7 +65,7 @@ If a script says "Permission denied", run `chmod +x *.sh` once.
 
 This runs 9 cases × 2 seeds through all seven levels, trains small AI models, and writes both reports to
 `results/quick_check/`. Its numbers are only a workflow check, not results. At the end you should see
-**`RESULT: ALL CHECKS PASSED`**. If not, stop and send `results/quick_check/run_log.txt`.
+**`RESULT: ALL CHECKS PASSED`**. If not, stop and check `results/quick_check/run_log.txt`.
 
 ## Step 3. The full study
 
@@ -163,16 +153,9 @@ All in `results/final_study/`:
 .venv/bin/python check_results.py full
 ```
 
-## Sending the results back
+## Packaged results
 
-When the run finishes, two files appear next to this README:
-
-1. **`results_to_send_full.zip`** (a few MB): reports, tables, figures, pilot files and manifests. **Send this one.**
-2. `results_logs_full.zip` (about 30–80 MB): the per-decision logs behind the gate and estimator tables. Send it too
-   if the upload allows, or keep it.
-
-The 1-minute traces and the model binary stay on the laptop. If the run stopped with an error, send
-`results/final_study/run_log.txt` and any `*_errors.json` file from `results/final_study/` instead.
+When the run finishes, `results_to_send_full.zip` (reports, tables, figures, manifests) and `results_logs_full.zip` (per-decision logs) appear next to this README. The 1-minute traces and the model binary stay on your machine.
 
 ## Commands without the launchers
 
