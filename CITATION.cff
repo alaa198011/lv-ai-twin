@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LV AI Twin: final simulation study"
+type: software
+authors:
+  - family-names: "Mashkor"
+    given-names: "Alaa A."
+version: "1.0-final-study"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/alaa198011/lv-ai-twin"
+abstract: "A digital twin of a low-voltage distribution feeder for comparing phase-switching controllers, from fixed rules to AI-assisted control behind a safety verification gate."
+keywords:
+  - low-voltage
+  - phase balancing
+  - digital twin
+  - OpenDSS
